@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a73e8">
+  <title>Customer Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-logo">CM</div>
+        <h1>Customer Manager</h1>
+        <p>Quản lý khách hàng và điện thoại</p>
+        <button id="btn-google-login" class="btn-google">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.1-11.3-8l-6.5 5C9.6 39.7 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.7 2.2-2 4.1-3.9 5.6l6.2 5.2C41.2 35.2 44 30.1 44 24c0-1.3-.1-2.3-.4-3.5z"/>
+          </svg>
+          <span>Đăng nhập bằng Google</span>
+        </button>
+        <p id="auth-status" class="auth-status"></p>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app hidden">
+      <header class="app-header">
+        <h1>Customer Manager</h1>
+        <button id="logout-btn" class="btn-icon" title="Đăng xuất" aria-label="Đăng xuất">⏻</button>
+      </header>
+
+      <!-- Customers Module -->
+      <main id="customers-module" class="module active">
+        <div class="search-bar">
+          <input type="search" id="customer-search" placeholder="Nhập tên hoặc số điện thoại..." autocomplete="off">
+          <button id="add-customer-btn" class="btn-primary btn-add">+ Thêm</button>
+        </div>
+        <div id="customer-results" class="results">
+          <div class="initial-state">
+            <p>Nhập tên hoặc số điện thoại để tìm kiếm khách hàng.</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Phones Module -->
+      <main id="phones-module" class="module">
+        <div class="search-bar">
+          <input type="search" id="phone-search" placeholder="Tên điện thoại..." autocomplete="off">
+          <button id="add-phone-btn" class="btn-primary btn-add">+ Thêm</button>
+        </div>
+        <div class="filter-row">
+          <input type="number" id="price-min" placeholder="Giá từ" min="0">
+          <input type="number" id="price-max" placeholder="Đến" min="0">
+          <select id="nfc-filter">
+            <option value="all">Tất cả NFC</option>
+            <option value="true">Có NFC</option>
+            <option value="false">Không NFC</option>
+          </select>
+        </div>
+        <div id="phone-results" class="results">
+          <div class="initial-state">
+            <p>Nhập tên điện thoại hoặc sử dụng bộ lọc để tìm kiếm.</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-module="customers">
+          <span class="nav-icon">👥</span>
+          <span>Khách hàng</span>
+        </button>
+        <button class="nav-btn" data-module="phones">
+          <span class="nav-icon">📱</span>
+          <span>Điện thoại</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="modal-container hidden"></div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notification.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/google-api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/customer-service.js"></script>
+  <script src="js/phone-service.js"></script>
+  <script src="js/customer-ui.js"></script>
+  <script src="js/phone-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

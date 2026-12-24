@@ -1,0 +1,48 @@
+@media (min-width: 768px) {
+  .module {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-container {
+    align-items: center;
+  }
+
+  .modal-content {
+    border-radius: var(--radius);
+    max-height: 85vh;
+    max-height: 85dvh;
+    animation: fadeIn 0.15s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .bottom-nav {
+    max-width: 900px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media (min-width: 1024px) {
+  .results {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .app-header h1 { font-size: 16px; }
+  .filter-row { flex-direction: column; }
+  .card { padding: 12px; }
+}
